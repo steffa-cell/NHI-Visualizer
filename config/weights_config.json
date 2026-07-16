@@ -1,0 +1,27 @@
+﻿{
+  "w1": 0.40,
+  "w2": 0.20,
+  "w3": 0.20,
+  "w4": 0.20,
+  "privilegeWeightMatrix": {
+    "Global Administrator": 10.0,
+    "Owner": 9.5,
+    "Key Vault Administrator": 8.5,
+    "User Administrator": 8.0,
+    "Contributor": 7.0,
+    "Storage Blob Data Contributor": 6.0,
+    "Reader": 2.0,
+    "UnlistedPermissionsBase": 1.0
+  },
+  "hygienePenalties": {
+    "ageOver90Days": 40.0,
+    "ageUnder90Days": 15.0,
+    "expiredStatus": 50.0
+  },
+  "riskTiers": {
+    "Critical": 85.0,
+    "High": 60.0,
+    "Medium": 35.0,
+    "Low": 0.0
+  }
+}

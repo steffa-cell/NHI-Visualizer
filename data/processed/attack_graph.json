@@ -1,0 +1,666 @@
+﻿{
+  "directed": true,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "type": "resource_group",
+      "display_name": "rg-nhi-core-preview",
+      "id": "rg-nhi-core-preview"
+    },
+    {
+      "type": "resource_group",
+      "display_name": "rg-nhi-data-preview",
+      "id": "rg-nhi-data-preview"
+    },
+    {
+      "type": "key_vault",
+      "display_name": "kv-nhi-secrets-preview",
+      "id": "kv-nhi-secrets-preview"
+    },
+    {
+      "type": "storage_account",
+      "display_name": "stnhidatapreview",
+      "id": "stnhidatapreview"
+    },
+    {
+      "type": "tenant_root",
+      "display_name": "Entra ID Tenant Root",
+      "id": "entra-id-tenant-root"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-automation-deploy-prod",
+      "app_id": "app-id-01",
+      "permissions": [
+        "Owner"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-01",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-06-05T00:00:00Z",
+            "end_datetime": "2027-06-05T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-01"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-ci-pipeline-runner",
+      "app_id": "app-id-02",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-02",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-06-10T00:00:00Z",
+            "end_datetime": "2027-06-10T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-02"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-data-sync-worker",
+      "app_id": "app-id-03",
+      "permissions": [
+        "Storage Blob Data Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-03",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-06-01T00:00:00Z",
+            "end_datetime": "2027-06-01T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-03"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-monitoring-agent",
+      "app_id": "app-id-04",
+      "permissions": [
+        "Reader"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-04",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-05-30T00:00:00Z",
+            "end_datetime": "2027-05-30T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-04"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-billing-reporter",
+      "app_id": "app-id-05",
+      "permissions": [
+        "Reader"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-05",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-06-15T00:00:00Z",
+            "end_datetime": "2027-06-15T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-05"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-legacy-batch-job",
+      "app_id": "app-id-06",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-06",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-01-05T00:00:00Z",
+            "end_datetime": "2027-01-05T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-06"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-old-etl-service",
+      "app_id": "app-id-07",
+      "permissions": [
+        "Storage Blob Data Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-07",
+            "display_name": "primary-secret",
+            "start_datetime": "2025-12-20T00:00:00Z",
+            "end_datetime": "2026-12-20T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-07"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-reporting-svc",
+      "app_id": "app-id-08",
+      "permissions": [
+        "Application.ReadWrite.All",
+        "Reader"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-08",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-01-15T00:00:00Z",
+            "end_datetime": "2027-01-15T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-08"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-backup-agent",
+      "app_id": "app-id-09",
+      "permissions": [
+        "Storage Blob Data Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-09",
+            "display_name": "primary-secret",
+            "start_datetime": "2025-11-30T00:00:00Z",
+            "end_datetime": "2026-11-30T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-09"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-queue-processor",
+      "app_id": "app-id-10",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-10",
+            "display_name": "primary-secret",
+            "start_datetime": "2026-02-01T00:00:00Z",
+            "end_datetime": "2027-02-01T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-10"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-decommissioned-app",
+      "app_id": "app-id-11",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-11",
+            "display_name": "primary-secret",
+            "start_datetime": "2024-12-01T00:00:00Z",
+            "end_datetime": "2025-12-01T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-11"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-test-svc-old",
+      "app_id": "app-id-12",
+      "permissions": [
+        "Reader"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-12",
+            "display_name": "primary-secret",
+            "start_datetime": "2025-01-15T00:00:00Z",
+            "end_datetime": "2026-01-15T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-12"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-temp-migration-tool",
+      "app_id": "app-id-13",
+      "permissions": [
+        "Storage Blob Data Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [
+          {
+            "key_id": "cred-13",
+            "display_name": "primary-secret",
+            "start_datetime": "2025-03-01T00:00:00Z",
+            "end_datetime": "2026-03-01T00:00:00Z"
+          }
+        ],
+        "key_credentials": []
+      },
+      "id": "sp-id-13"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-secure-cert-svc",
+      "app_id": "app-id-14",
+      "permissions": [
+        "User Administrator"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": [
+          {
+            "key_id": "cred-14",
+            "display_name": "auth-cert",
+            "type": "AsymmetricX509Cert",
+            "start_datetime": "2026-02-01T00:00:00Z",
+            "end_datetime": "2027-02-01T00:00:00Z"
+          }
+        ]
+      },
+      "id": "sp-id-14"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-prod-api-gateway",
+      "app_id": "app-id-15",
+      "permissions": [
+        "Owner"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": [
+          {
+            "key_id": "cred-15",
+            "display_name": "auth-cert",
+            "type": "AsymmetricX509Cert",
+            "start_datetime": "2026-01-10T00:00:00Z",
+            "end_datetime": "2027-01-10T00:00:00Z"
+          }
+        ]
+      },
+      "id": "sp-id-15"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-vault-cert-auth",
+      "app_id": "app-id-16",
+      "permissions": [
+        "Key Vault Administrator"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": [
+          {
+            "key_id": "cred-16",
+            "display_name": "auth-cert",
+            "type": "AsymmetricX509Cert",
+            "start_datetime": "2026-03-01T00:00:00Z",
+            "end_datetime": "2027-03-01T00:00:00Z"
+          }
+        ]
+      },
+      "id": "sp-id-16"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-infra-cert-bot",
+      "app_id": "app-id-17",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": [
+          {
+            "key_id": "cred-17",
+            "display_name": "auth-cert",
+            "type": "AsymmetricX509Cert",
+            "start_datetime": "2026-04-01T00:00:00Z",
+            "end_datetime": "2027-04-01T00:00:00Z"
+          }
+        ]
+      },
+      "id": "sp-id-17"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-orphaned-legacy-app",
+      "app_id": "app-id-18",
+      "permissions": [
+        "Global Administrator"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": []
+      },
+      "id": "sp-id-18"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-stale-app-registration",
+      "app_id": "app-id-19",
+      "permissions": [
+        "Contributor"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": []
+      },
+      "id": "sp-id-19"
+    },
+    {
+      "type": "service_principal",
+      "display_name": "sp-unused-service-principal",
+      "app_id": "app-id-20",
+      "permissions": [
+        "Reader"
+      ],
+      "credentials": {
+        "password_credentials": [],
+        "key_credentials": []
+      },
+      "id": "sp-id-20"
+    }
+  ],
+  "links": [
+    {
+      "relationship": "RoleAssignment",
+      "role": "Owner",
+      "source": "sp-id-01",
+      "target": "rg-nhi-core-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-02",
+      "target": "rg-nhi-core-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Storage Blob Data Contributor",
+      "source": "sp-id-03",
+      "target": "stnhidatapreview"
+    },
+    {
+      "relationship": "AccessPolicy",
+      "secrets_permissions": [
+        "Get",
+        "List"
+      ],
+      "source": "sp-id-03",
+      "target": "kv-nhi-secrets-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Reader",
+      "source": "sp-id-04",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Reader",
+      "source": "sp-id-05",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-06",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Storage Blob Data Contributor",
+      "source": "sp-id-07",
+      "target": "stnhidatapreview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Reader",
+      "source": "sp-id-08",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-01"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-02"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-03"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-04"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-05"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-06"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-07"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-09"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-10"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-11"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-12"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-13"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-14"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-15"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-16"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-17"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-18"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-19"
+    },
+    {
+      "relationship": "CredentialControl",
+      "note": "Holder can add a password credential to this app registration via Application.ReadWrite.All, effectively hijacking its identity.",
+      "source": "sp-id-08",
+      "target": "sp-id-20"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Storage Blob Data Contributor",
+      "source": "sp-id-09",
+      "target": "stnhidatapreview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-10",
+      "target": "rg-nhi-core-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-11",
+      "target": "rg-nhi-core-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Reader",
+      "source": "sp-id-12",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Storage Blob Data Contributor",
+      "source": "sp-id-13",
+      "target": "stnhidatapreview"
+    },
+    {
+      "relationship": "DirectoryRole",
+      "role": "User Administrator",
+      "source": "sp-id-14",
+      "target": "entra-id-tenant-root"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Owner",
+      "source": "sp-id-15",
+      "target": "rg-nhi-core-preview"
+    },
+    {
+      "relationship": "AccessPolicy",
+      "role": "Key Vault Administrator",
+      "secrets_permissions": [
+        "Get",
+        "List",
+        "Set"
+      ],
+      "source": "sp-id-16",
+      "target": "kv-nhi-secrets-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-17",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "DirectoryRole",
+      "role": "Global Administrator",
+      "source": "sp-id-18",
+      "target": "entra-id-tenant-root"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Contributor",
+      "source": "sp-id-19",
+      "target": "rg-nhi-data-preview"
+    },
+    {
+      "relationship": "RoleAssignment",
+      "role": "Reader",
+      "source": "sp-id-20",
+      "target": "rg-nhi-core-preview"
+    }
+  ]
+}

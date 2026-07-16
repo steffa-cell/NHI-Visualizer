@@ -1,0 +1,225 @@
+{
+  "blast_radius": {
+    "source": "sp-id-08",
+    "reachable_nodes": [
+      "entra-id-tenant-root",
+      "kv-nhi-secrets-preview",
+      "rg-nhi-core-preview",
+      "rg-nhi-data-preview",
+      "sp-id-01",
+      "sp-id-02",
+      "sp-id-03",
+      "sp-id-04",
+      "sp-id-05",
+      "sp-id-06",
+      "sp-id-07",
+      "sp-id-09",
+      "sp-id-10",
+      "sp-id-11",
+      "sp-id-12",
+      "sp-id-13",
+      "sp-id-14",
+      "sp-id-15",
+      "sp-id-16",
+      "sp-id-17",
+      "sp-id-18",
+      "sp-id-19",
+      "sp-id-20",
+      "stnhidatapreview"
+    ],
+    "hops": {
+      "1": [
+        "rg-nhi-data-preview",
+        "sp-id-01",
+        "sp-id-02",
+        "sp-id-03",
+        "sp-id-04",
+        "sp-id-05",
+        "sp-id-06",
+        "sp-id-07",
+        "sp-id-09",
+        "sp-id-10",
+        "sp-id-11",
+        "sp-id-12",
+        "sp-id-13",
+        "sp-id-14",
+        "sp-id-15",
+        "sp-id-16",
+        "sp-id-17",
+        "sp-id-18",
+        "sp-id-19",
+        "sp-id-20"
+      ],
+      "2": [
+        "entra-id-tenant-root",
+        "kv-nhi-secrets-preview",
+        "rg-nhi-core-preview",
+        "stnhidatapreview"
+      ]
+    },
+    "total_reachable": 24,
+    "blast_radius_pct": 96.0
+  },
+  "shortest_attack_path": [
+    "sp-id-08",
+    "sp-id-14",
+    "entra-id-tenant-root"
+  ],
+  "permission_revocation_simulation": {
+    "source": "sp-id-08",
+    "edges_removed": [
+      [
+        "sp-id-08",
+        "sp-id-01"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-02"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-03"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-04"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-05"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-06"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-07"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-09"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-10"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-11"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-12"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-13"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-14"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-15"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-16"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-17"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-18"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-19"
+      ],
+      [
+        "sp-id-08",
+        "sp-id-20"
+      ]
+    ],
+    "before": {
+      "source": "sp-id-08",
+      "reachable_nodes": [
+        "entra-id-tenant-root",
+        "kv-nhi-secrets-preview",
+        "rg-nhi-core-preview",
+        "rg-nhi-data-preview",
+        "sp-id-01",
+        "sp-id-02",
+        "sp-id-03",
+        "sp-id-04",
+        "sp-id-05",
+        "sp-id-06",
+        "sp-id-07",
+        "sp-id-09",
+        "sp-id-10",
+        "sp-id-11",
+        "sp-id-12",
+        "sp-id-13",
+        "sp-id-14",
+        "sp-id-15",
+        "sp-id-16",
+        "sp-id-17",
+        "sp-id-18",
+        "sp-id-19",
+        "sp-id-20",
+        "stnhidatapreview"
+      ],
+      "hops": {
+        "1": [
+          "rg-nhi-data-preview",
+          "sp-id-01",
+          "sp-id-02",
+          "sp-id-03",
+          "sp-id-04",
+          "sp-id-05",
+          "sp-id-06",
+          "sp-id-07",
+          "sp-id-09",
+          "sp-id-10",
+          "sp-id-11",
+          "sp-id-12",
+          "sp-id-13",
+          "sp-id-14",
+          "sp-id-15",
+          "sp-id-16",
+          "sp-id-17",
+          "sp-id-18",
+          "sp-id-19",
+          "sp-id-20"
+        ],
+        "2": [
+          "entra-id-tenant-root",
+          "kv-nhi-secrets-preview",
+          "rg-nhi-core-preview",
+          "stnhidatapreview"
+        ]
+      },
+      "total_reachable": 24,
+      "blast_radius_pct": 96.0
+    },
+    "after": {
+      "source": "sp-id-08",
+      "reachable_nodes": [
+        "rg-nhi-data-preview"
+      ],
+      "hops": {
+        "1": [
+          "rg-nhi-data-preview"
+        ]
+      },
+      "total_reachable": 1,
+      "blast_radius_pct": 4.0
+    },
+    "nodes_eliminated": 23,
+    "blast_radius_reduction_pct": 92.0
+  }
+}
