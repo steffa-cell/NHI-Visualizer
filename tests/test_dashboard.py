@@ -1,15 +1,13 @@
-﻿"""
+"""
 tests/test_dashboard.py
 
-Phase 8 (extension): automated tests for the Streamlit dashboard itself
-(src/ui/app.py), using Streamlit's official AppTest framework. This is
-the missing piece test_scoring.py and test_simulation.py don't cover --
-those validate the ENGINE; this validates that app.py wires the engine
-into the UI correctly: that selecting an identity, clicking a button,
-and reading a metric on screen actually produces the right number.
+Phase 8 (updated for navbar redesign): automated tests for the
+Streamlit dashboard (src/ui/app.py).
 
-AppTest runs the real app.py script headlessly (no browser needed) and
-lets us interact with widgets exactly as a user would.
+The navbar redesign moved the identity selector from the sidebar into
+each individual page (Attack Graph / Simulation), and replaced the
+tab bar with query-param routing. These tests are updated to match
+that new structure while verifying the same functional behaviour.
 """
 
 from pathlib import Path
@@ -26,6 +24,10 @@ def _metric_value(at, label):
     raise AssertionError(f"No metric found with label '{label}'")
 
 
+# ---------------------------------------------------------------------------
+# Home page tests (default page = home, no query param needed)
+# ---------------------------------------------------------------------------
+
 def test_dashboard_loads_with_no_exceptions():
     at = AppTest.from_file(str(APP_PATH))
     at.run()
@@ -41,19 +43,31 @@ def test_kpi_row_matches_known_baseline():
     assert _metric_value(at, "Low") == "12"
 
 
-def test_selecting_sp_reporting_svc_shows_correct_blast_radius():
-    at = AppTest.from_file(str(APP_PATH))
-    at.run()
-    at.sidebar.selectbox[0].set_value("sp-reporting-svc").run()
+# ---------------------------------------------------------------------------
+# Simulation page tests (query param: page=simulation)
+# ---------------------------------------------------------------------------
 
+def _load_simulation_page():
+    """Load the app on the simulation page where the identity selector
+    and what-if buttons live."""
+    at = AppTest.from_file(str(APP_PATH))
+    at.query_params["page"] = "simulation"
+    at.run()
+    return at
+
+
+def test_selecting_sp_reporting_svc_shows_correct_blast_radius():
+    at = _load_simulation_page()
+    # Identity selector is the first selectbox on this page (not sidebar)
+    at.selectbox[0].set_value("sp-reporting-svc").run()
+    assert not at.exception
     assert _metric_value(at, "Current Risk Score") == "35.2"
     assert _metric_value(at, "Blast Radius (today)") == "24 nodes"
 
 
 def test_permission_revocation_button_produces_correct_projected_score():
-    at = AppTest.from_file(str(APP_PATH))
-    at.run()
-    at.sidebar.selectbox[0].set_value("sp-reporting-svc").run()
+    at = _load_simulation_page()
+    at.selectbox[0].set_value("sp-reporting-svc").run()
 
     edge_multiselect = next(m for m in at.multiselect if m.label == "Edges to revoke")
     credential_control_edges = [o for o in edge_multiselect.options if "CredentialControl" in o]
@@ -69,9 +83,8 @@ def test_permission_revocation_button_produces_correct_projected_score():
 
 
 def test_credential_rotation_button_zeroes_hygiene_penalty():
-    at = AppTest.from_file(str(APP_PATH))
-    at.run()
-    at.sidebar.selectbox[0].set_value("sp-reporting-svc").run()
+    at = _load_simulation_page()
+    at.selectbox[0].set_value("sp-reporting-svc").run()
 
     rotate_button = next(b for b in at.button if b.label == "Run Credential Rotation Simulation")
     rotate_button.click().run()
@@ -81,9 +94,15 @@ def test_credential_rotation_button_zeroes_hygiene_penalty():
     assert _metric_value(at, "Hygiene penalty after") == "0.0"
 
 
+# ---------------------------------------------------------------------------
+# Attack Graph page tests (query param: page=graph)
+# ---------------------------------------------------------------------------
+
 def test_attack_graph_layout_toggle_switches_without_exception():
     at = AppTest.from_file(str(APP_PATH))
+    at.query_params["page"] = "graph"
     at.run()
+    assert not at.exception
 
     layout_radio = next(r for r in at.radio if r.label == "Layout")
     assert layout_radio.options == ["Force-directed", "Hierarchical tree"]
