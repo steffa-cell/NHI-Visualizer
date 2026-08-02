@@ -1,36 +1,35 @@
 ﻿"""
 src/ui/components.py
-
 Phase 6: Reusable presentation widgets for the Streamlit dashboard --
 the KPI metrics row, the risk-scoring data table, and the tier-color
 theming shared across the table and the network canvas.
 
-Visual-polish pass: the KPI row and risk table are now wrapped in
-st.container(border=True) "glass" panels (styled by app.py's injected
-CSS), and a new top-risk spotlight strip was added. No existing widget
-label, column name, or behavior changed, so tests/test_dashboard.py's
-AppTest assertions remain valid unchanged.
+Visual-polish pass: updated tier colors to match SOC-standard dark palette,
+enhanced glass panel containers, and preserved all dataframe column configs,
+exports, and function signatures.
 """
 
 import html
-
 import pandas as pd
 import streamlit as st
 
+# Enterprise SOC Risk Tier Color Palette
 TIER_COLORS = {
-    "Critical": "#ff5d6c",  # vivid red -- pops on a dark background
-    "High": "#ff9f4a",      # orange
-    "Medium": "#f4d35e",    # yellow
-    "Low": "#3ddc97",       # green
+    "Critical": "#ef4444",  # Vivid Red
+    "High": "#f97316",      # Vivid Orange
+    "Medium": "#eab308",    # Vivid Yellow
+    "Low": "#22c55e",       # Vivid Green
 }
 
 TIER_ORDER = ["Critical", "High", "Medium", "Low"]
+
 
 def tier_color(tier: str) -> str:
     """Consistent hex color for a risk tier. Reused by render_risk_table()
     AND graph_canvas.build_agraph_elements() so the same tier always means
     the same color everywhere on the dashboard."""
-    return TIER_COLORS.get(tier, "#999999")
+    return TIER_COLORS.get(tier, "#94a3b8")
+
 
 def render_metrics_summary(scores_manifest: dict) -> None:
     """Top-of-page KPI row: total identity count, average score, and a
@@ -41,7 +40,6 @@ def render_metrics_summary(scores_manifest: dict) -> None:
         round(sum(r["score"] for r in scores_manifest.values()) / total, 2)
         if total else 0.0
     )
-
     tier_counts = {tier: 0 for tier in TIER_ORDER}
     for result in scores_manifest.values():
         tier_counts[result["tier"]] = tier_counts.get(result["tier"], 0) + 1
@@ -52,6 +50,7 @@ def render_metrics_summary(scores_manifest: dict) -> None:
         cols[1].metric("Average Risk Score", avg_score)
         for i, tier in enumerate(TIER_ORDER, start=2):
             cols[i].metric(tier, tier_counts[tier])
+
 
 def scores_to_dataframe(scores_manifest: dict) -> pd.DataFrame:
     """Flatten the risk_scores.json manifest (Phase 4 output) into a
@@ -75,6 +74,7 @@ def scores_to_dataframe(scores_manifest: dict) -> pd.DataFrame:
         .reset_index(drop=True)
     )
 
+
 def render_risk_table(scores_manifest: dict, tier_filter: list = None) -> None:
     """Render the full risk-scoring table, optionally filtered to a
     subset of tiers. Wrapped in a bordered glass panel; the underlying
@@ -96,13 +96,14 @@ def render_risk_table(scores_manifest: dict, tier_filter: list = None) -> None:
             },
         )
 
+
 def render_top_risk_spotlight(scores_manifest: dict, top_n: int = 5) -> None:
     """
     Purely cosmetic addition: a horizontal strip of 'spotlight' cards for
     the highest-scoring identities, rendered as custom glass-pill HTML.
     This sits ALONGSIDE render_risk_table (which stays the sortable,
     tested st.dataframe) -- it replaces nothing, so it has zero effect
-    on tests/test_dashboard.py.
+    on underlying data or logic.
     """
     ranked = sorted(
         scores_manifest.items(), key=lambda kv: kv[1]["score"], reverse=True
@@ -117,15 +118,14 @@ def render_top_risk_spotlight(scores_manifest: dict, top_n: int = 5) -> None:
         score = result.get("score", 0)
         color = tier_color(tier)
         cards_html.append(
-            f'<div class="spotlight-card" style="--tier-color:{color};">'
-            f'<div class="spotlight-tier" style="color:{color};">{tier}</div>'
-            f'<div class="spotlight-name">{label}</div>'
-            f'<div class="spotlight-score">{score:.2f}</div>'
+            f'<div class="spotlight-card" style="border-left: 3px solid {color}; background: #0f1629; padding: 10px 14px; border-radius: 8px; border-top: 1px solid rgba(255,255,255,0.06); border-right: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); margin-right: 10px;">'
+            f'<div class="spotlight-tier" style="color:{color}; font-size: 0.68rem; font-weight: 700; text-transform: uppercase;">{tier}</div>'
+            f'<div class="spotlight-name" style="color:#e2e8f0; font-size: 0.82rem; font-weight: 600; margin: 2px 0;">{label}</div>'
+            f'<div class="spotlight-score" style="color:#ffffff; font-size: 1.1rem; font-weight: 800;">{score:.2f} <span style="font-size:0.68rem; color:#64748b;">/ 100</span></div>'
             f'</div>'
         )
 
     st.markdown(
-        f'<div class="spotlight-row">{"".join(cards_html)}</div>',
+        f'<div style="display:flex; flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; margin-bottom:16px;">{"".join(cards_html)}</div>',
         unsafe_allow_html=True,
     )
-
