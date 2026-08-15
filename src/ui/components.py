@@ -77,24 +77,31 @@ def scores_to_dataframe(scores_manifest: dict) -> pd.DataFrame:
 
 def render_risk_table(scores_manifest: dict, tier_filter: list = None) -> None:
     """Render the full risk-scoring table, optionally filtered to a
-    subset of tiers. Wrapped in a bordered glass panel; the underlying
-    st.dataframe widget, its columns, and ProgressColumn config are
-    unchanged, so CSV export and prior manual verification stay valid."""
+    subset of tiers. Wrapped in a bordered glass panel with a panel-title
+    header matching the convention used across every other panel on the
+    dashboard (SELECTED IDENTITY DETAILS, RISK SCORE BREAKDOWN, etc.);
+    the underlying st.dataframe widget, its columns, and ProgressColumn
+    config are unchanged, so CSV export and prior manual verification
+    stay valid."""
     df = scores_to_dataframe(scores_manifest)
     if tier_filter:
         df = df[df["Tier"].isin(tier_filter)]
 
-    with st.container(border=True):
-        st.dataframe(
-            df,
-            use_container_width=True,
-            hide_index=True,
-            column_config={
-                "Score": st.column_config.ProgressColumn(
-                    "Score", min_value=0, max_value=100, format="%.2f"
-                ),
-            },
-        )
+    st.markdown(
+        '<div class="panel"><div class="panel-title">📋 IDENTITY RISK SCORES</div>',
+        unsafe_allow_html=True,
+    )
+    st.dataframe(
+        df,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Score": st.column_config.ProgressColumn(
+                "Score", min_value=0, max_value=100, format="%.2f"
+            ),
+        },
+    )
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def render_top_risk_spotlight(scores_manifest: dict, top_n: int = 5) -> None:

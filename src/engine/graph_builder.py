@@ -1,4 +1,4 @@
-﻿"""
+"""
 src/engine/graph_builder.py
 
 Phase 3: Core NetworkX Graph Builder & Compilation Module.
@@ -255,6 +255,43 @@ def main() -> nx.DiGraph:
     return graph
 
 
+def _add_or_merge_edge(graph, u, v, relationship, **kwargs):
+    """
+    Utility function used by test suite to add an edge or merge attributes
+    with an existing edge in a NetworkX DiGraph.
+    """
+    if not graph.has_edge(u, v):
+        graph.add_edge(u, v, relationship=relationship, **kwargs)
+    else:
+        edge_data = graph[u][v]
+        # Merge relationship strings
+        existing_rel = edge_data.get("relationship", "")
+        if relationship not in existing_rel.split(" & "):
+            if existing_rel:
+                edge_data["relationship"] = f"{existing_rel} & {relationship}"
+            else:
+                edge_data["relationship"] = relationship
+
+        # Merge additional kwargs
+        for key, val in kwargs.items():
+            if key in edge_data:
+                existing_val = edge_data[key]
+                if isinstance(existing_val, str) and isinstance(val, str):
+                    existing_parts = [p.strip() for p in existing_val.split(",")]
+                    if val not in existing_parts:
+                        edge_data[key] = f"{existing_val}, {val}"
+                elif isinstance(existing_val, list) and isinstance(val, list):
+                    # uniquely append list items
+                    for item in val:
+                        if item not in existing_val:
+                            existing_val.append(item)
+                else:
+                    edge_data[key] = val
+            else:
+                edge_data[key] = val
+
+
 if __name__ == "__main__":
     main()
+
 
