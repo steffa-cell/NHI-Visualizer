@@ -62,6 +62,8 @@ from simulator import (
 
     simulate_credential_revocation,
 
+    recommend_remediation,
+
 )
 
 import components
@@ -3229,9 +3231,19 @@ elif page == "simulation":
 
 
 
-    if sel_id == "sp-id-08" or sel_label == "sp-reporting-svc":
+    remediation = recommend_remediation(graph, sel_id, weights_config)
 
-        st.info("💡 **Recommended Remediation:** Revoke Application.ReadWrite.All credential control permissions to eliminate lateral movement risk.")
+    if remediation["recommendation_type"] == "revoke_permission":
+
+        st.info(f"💡 **Recommended Remediation:** {remediation['message']}")
+
+    elif remediation["recommendation_type"] == "rotate_credential":
+
+        st.info(f"🔑 **Recommended Remediation:** {remediation['message']}")
+
+    else:
+
+        st.success(f"✅ **Recommended Remediation:** {remediation['message']}")
 
 
 

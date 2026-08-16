@@ -154,6 +154,116 @@ def simulate_credential_revocation(node_data: dict, weights_config: dict) -> dic
     }
 
 
+def recommend_remediation(graph: nx.DiGraph, source_id: str, weights_config: dict) -> dict:
+    """
+    Phase 4a-1: generalized remediation recommendation for ANY identity
+    (replaces the old hardcoded "if sel_id == 'sp-id-08'" special case).
+
+    Strategy:
+      1. Group the identity's outgoing edges by relationship type
+         (RoleAssignment, AccessPolicy, DirectoryRole, CredentialControl).
+      2. Test-revoke each group in memory via the existing
+         simulate_permission_revocation() and compare
+         blast_radius_reduction_pct across groups. Since every group is
+         compared against the same identity's same "before" baseline on
+         the same total graph size, this comparison is apples-to-apples
+         without needing any extra normalization.
+      3. Recommend whichever group produces the biggest reduction.
+      4. If there's nothing worth revoking (no outgoing edges, or every
+         group's reduction is 0), fall back to a credential-rotation
+         suggestion when the identity's credentials carry a hygiene
+         penalty (stale/expired password).
+      5. If neither applies, report that the identity shows no
+         significant lateral-movement risk today.
+
+    Returns a dict with recommendation_type "revoke_permission",
+    "rotate_credential", or "none"; a human-readable `message`; and, for
+    "revoke_permission", the exact `edges` list ready to hand straight
+    back into simulate_permission_revocation() for a live what-if.
+    `all_options` lists every relationship-type group considered, best
+    first, for transparency / debugging.
+    """
+    if source_id not in graph:
+        raise ValueError(f"Unknown node: {source_id}")
+
+    node_data = graph.nodes[source_id]
+    display_name = node_data.get("display_name") or source_id
+
+    # --- Step 1: group outgoing edges by relationship type ---------------
+    edges_by_relationship: dict = {}
+    for u, v, data in graph.out_edges(source_id, data=True):
+        relationship = data.get("relationship", "Unknown")
+        edges_by_relationship.setdefault(relationship, []).append((u, v))
+
+    # --- Steps 2-3: test-revoke each group, rank by blast-radius impact --
+    all_options = []
+    for relationship, edges in edges_by_relationship.items():
+        sim = simulate_permission_revocation(graph, source_id, edges)
+        all_options.append({
+            "relationship": relationship,
+            "edges": edges,
+            "edge_count": len(edges),
+            "blast_radius_reduction_pct": sim["blast_radius_reduction_pct"],
+            "nodes_eliminated": sim["nodes_eliminated"],
+        })
+    all_options.sort(key=lambda o: o["blast_radius_reduction_pct"], reverse=True)
+    best = all_options[0] if all_options else None
+
+    if best is not None and best["blast_radius_reduction_pct"] > 0:
+        return {
+            "source": source_id,
+            "recommendation_type": "revoke_permission",
+            "relationship": best["relationship"],
+            "edges": best["edges"],
+            "blast_radius_reduction_pct": best["blast_radius_reduction_pct"],
+            "nodes_eliminated": best["nodes_eliminated"],
+            "message": (
+                f"Revoke the {best['relationship']} grant(s) held by "
+                f"{display_name} to eliminate {best['nodes_eliminated']} "
+                f"node(s) from its blast radius "
+                f"({best['blast_radius_reduction_pct']}% reduction)."
+            ),
+            "all_options": all_options,
+        }
+
+    # --- Step 4: fall back to credential rotation -------------------------
+    scorer = RiskScorer(weights_config)
+    hygiene_penalty = scorer.calculate_hygiene_penalty(node_data.get("credentials", {}))
+
+    if hygiene_penalty > 0:
+        return {
+            "source": source_id,
+            "recommendation_type": "rotate_credential",
+            "relationship": None,
+            "edges": [],
+            "blast_radius_reduction_pct": 0.0,
+            "nodes_eliminated": 0,
+            "message": (
+                f"{display_name} has no significant lateral-movement paths "
+                f"to revoke, but its password credential is stale or "
+                f"expired (hygiene penalty {hygiene_penalty}). Rotate it "
+                f"to reduce its risk score."
+            ),
+            "all_options": all_options,
+        }
+
+    # --- Step 5: nothing meaningful to recommend --------------------------
+    return {
+        "source": source_id,
+        "recommendation_type": "none",
+        "relationship": None,
+        "edges": [],
+        "blast_radius_reduction_pct": 0.0,
+        "nodes_eliminated": 0,
+        "message": (
+            f"{display_name} shows no significant lateral-movement risk "
+            f"today -- no impactful permissions to revoke and no "
+            f"credential hygiene issues."
+        ),
+        "all_options": all_options,
+    }
+
+
 def export_report(report: dict, output_path: Path = OUTPUT_PATH) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:

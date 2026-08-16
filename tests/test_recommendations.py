@@ -63,8 +63,11 @@ def test_recommendation_system_loads_on_simulation_page():
     at.run()
     assert not at.exception
     
-    # Select sp-reporting-svc (the high-impact lateral movement pivot)
-    # which has Application.ReadWrite.All credential control on other nodes.
+    # Select sp-reporting-svc (the high-impact lateral movement pivot):
+    # recommend_remediation() (Phase 4a-1/4a-2) should identify its
+    # CredentialControl grant (Application.ReadWrite.All) as the
+    # highest-impact thing to revoke, matching the known baseline from
+    # simulation_report.json (92.0% blast-radius reduction).
     at.selectbox[0].set_value("sp-reporting-svc").run()
     assert not at.exception
     
@@ -73,4 +76,5 @@ def test_recommendation_system_loads_on_simulation_page():
     assert len(info_boxes) > 0
     rec_text = info_boxes[0]
     assert "Recommended Remediation" in rec_text
-    assert "Revoke Application.ReadWrite.All" in rec_text
+    assert "CredentialControl" in rec_text
+    assert "92.0%" in rec_text
