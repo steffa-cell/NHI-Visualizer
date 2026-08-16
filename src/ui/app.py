@@ -1902,6 +1902,29 @@ sp_options = {
 
 
 
+# --- Sync graph-canvas node clicks into the identity selectboxes ---------
+# render_graph_canvas() (called on the "home", "graph", and "simulation"
+# pages below) returns the id of whichever node was last clicked on the
+# vis.js canvas. When that click lands on a service_principal node, the
+# click handler stashes it in "pending_selected_sp" and calls
+# st.rerun(). We must consume it HERE -- before the
+# "home_identity"/"graph_identity"/"sim_identity" selectboxes are
+# instantiated further down the script -- because Streamlit raises an
+# exception if a widget's session_state key is written to after that
+# widget has already been created in the same run.
+if "pending_selected_sp" in st.session_state:
+    _pending_id = st.session_state.pop("pending_selected_sp")
+    _pending_label = next(
+        (label for label, nid in sp_options.items() if nid == _pending_id),
+        None,
+    )
+    if _pending_label is not None:
+        st.session_state["home_identity"] = _pending_label
+        st.session_state["graph_identity"] = _pending_label
+        st.session_state["sim_identity"] = _pending_label
+
+
+
 total_paths = sum(
 
     len(nx.descendants(graph, n)) for n in sp_options.values()
@@ -2436,7 +2459,7 @@ if page == "home":
 
 
 
-        render_graph_canvas(
+        home_canvas_click = render_graph_canvas(
 
             filtered_graph,
 
@@ -2455,6 +2478,82 @@ if page == "home":
         )
 
 
+
+        st.markdown("</div>", unsafe_allow_html=True)
+
+
+
+        # Clicking a service_principal node on the canvas re-selects it,
+
+        # exactly as choosing it from the dropdown would.
+
+        if (
+
+            home_canvas_click
+
+            and home_canvas_click != home_id
+
+            and home_canvas_click in graph.nodes
+
+            and graph.nodes[home_canvas_click].get("type") == "service_principal"
+
+        ):
+
+            st.session_state["pending_selected_sp"] = home_canvas_click
+
+            st.rerun()
+
+
+
+        st.markdown('<div class="panel">', unsafe_allow_html=True)
+
+        st.markdown(
+
+            '<div class="panel-title">🔍 WHY CAN THE ATTACKER MOVE? (RELATIONSHIP INSPECTOR)</div>',
+
+            unsafe_allow_html=True,
+
+        )
+
+        home_edge_options = components.build_edge_inspector_options(
+
+            filtered_graph, preferred_edges=home_path_edges
+
+        )
+
+        if home_edge_options:
+
+            # If the previously-selected edge no longer exists (identity or
+
+            # filters changed since), clear it so the selectbox falls back
+
+            # to its first (highest-priority) option instead of crashing.
+
+            if st.session_state.get("home_edge_inspect") not in home_edge_options:
+
+                st.session_state.pop("home_edge_inspect", None)
+
+            home_edge_label = st.selectbox(
+
+                "Select a relationship (edge) to inspect",
+
+                list(home_edge_options.keys()),
+
+                key="home_edge_inspect",
+
+            )
+
+            home_edge_u, home_edge_v = home_edge_options[home_edge_label]
+
+            components.render_edge_inspector_panel(
+
+                graph, home_edge_u, home_edge_v, scores_manifest
+
+            )
+
+        else:
+
+            st.caption("No relationships to inspect for the current filters.")
 
         st.markdown("</div>", unsafe_allow_html=True)
 
@@ -3006,7 +3105,7 @@ elif page == "graph":
 
 
 
-    render_graph_canvas(
+    graph_canvas_click = render_graph_canvas(
 
         filtered_graph,
 
@@ -3025,6 +3124,82 @@ elif page == "graph":
     )
 
 
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
+
+    # Clicking a service_principal node on the canvas re-selects it,
+
+    # exactly as choosing it from the dropdown would.
+
+    if (
+
+        graph_canvas_click
+
+        and graph_canvas_click != sel_id
+
+        and graph_canvas_click in graph.nodes
+
+        and graph.nodes[graph_canvas_click].get("type") == "service_principal"
+
+    ):
+
+        st.session_state["pending_selected_sp"] = graph_canvas_click
+
+        st.rerun()
+
+
+
+    st.markdown('<div class="panel">', unsafe_allow_html=True)
+
+    st.markdown(
+
+        '<div class="panel-title">🔍 WHY CAN THE ATTACKER MOVE? (RELATIONSHIP INSPECTOR)</div>',
+
+        unsafe_allow_html=True,
+
+    )
+
+    graph_edge_options = components.build_edge_inspector_options(
+
+        filtered_graph, preferred_edges=graph_path_edges
+
+    )
+
+    if graph_edge_options:
+
+        # If the previously-selected edge no longer exists (identity or
+
+        # filters changed since), clear it so the selectbox falls back
+
+        # to its first (highest-priority) option instead of crashing.
+
+        if st.session_state.get("graph_edge_inspect") not in graph_edge_options:
+
+            st.session_state.pop("graph_edge_inspect", None)
+
+        graph_edge_label = st.selectbox(
+
+            "Select a relationship (edge) to inspect",
+
+            list(graph_edge_options.keys()),
+
+            key="graph_edge_inspect",
+
+        )
+
+        graph_edge_u, graph_edge_v = graph_edge_options[graph_edge_label]
+
+        components.render_edge_inspector_panel(
+
+            graph, graph_edge_u, graph_edge_v, scores_manifest
+
+        )
+
+    else:
+
+        st.caption("No relationships to inspect for the current filters.")
 
     st.markdown("</div>", unsafe_allow_html=True)
 
@@ -3100,6 +3275,58 @@ elif page == "simulation":
 
     )
 
+
+
+    st.markdown('<div class="panel">', unsafe_allow_html=True)
+
+    st.markdown(
+
+        '<div class="panel-title">🕸️ CURRENT ATTACK GRAPH (BEFORE)</div>',
+
+        unsafe_allow_html=True,
+
+    )
+
+    sim_before_path_edges = set(zip(path[:-1], path[1:])) if path else set()
+
+    sim_before_click = render_graph_canvas(
+
+        graph,
+
+        scores_manifest,
+
+        components.tier_color,
+
+        highlighted_node=sel_id,
+
+        blast_radius_nodes=set(blast["reachable_nodes"]),
+
+        shortest_path_edges=sim_before_path_edges,
+
+        layout_mode="hierarchical",
+
+    )
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+    if (
+
+        sim_before_click
+
+        and sim_before_click != sel_id
+
+        and sim_before_click in graph.nodes
+
+        and graph.nodes[sim_before_click].get("type") == "service_principal"
+
+    ):
+
+        st.session_state["pending_selected_sp"] = sim_before_click
+
+        st.rerun()
+
+
+
     st.divider()
 
 
@@ -3171,6 +3398,62 @@ elif page == "simulation":
             delta=round(ns - cr["score"], 2)
 
         )
+
+
+
+        st.markdown('<div class="panel">', unsafe_allow_html=True)
+
+        st.markdown(
+
+            '<div class="panel-title">🕸️ ATTACK GRAPH AFTER REVOCATION (AFTER)</div>',
+
+            unsafe_allow_html=True,
+
+        )
+
+        sim_after_path = trace_shortest_attack_path(sg, sel_id, ti)
+
+        if sim_after_path:
+
+            st.warning(
+
+                f"⚠️ Path to **{tl}** still exists after this revocation "
+
+                f"({len(sim_after_path) - 1} hop(s)): "
+
+                + " → ".join(sim_after_path)
+
+            )
+
+        else:
+
+            st.success(f"✅ Path to **{tl}** is eliminated by this revocation.")
+
+        sim_after_path_edges = (
+
+            set(zip(sim_after_path[:-1], sim_after_path[1:])) if sim_after_path else set()
+
+        )
+
+        render_graph_canvas(
+
+            sg,
+
+            scores_manifest,
+
+            components.tier_color,
+
+            highlighted_node=sel_id,
+
+            blast_radius_nodes=set(sim["after"]["reachable_nodes"]),
+
+            shortest_path_edges=sim_after_path_edges,
+
+            layout_mode="hierarchical",
+
+        )
+
+        st.markdown("</div>", unsafe_allow_html=True)
 
 
 

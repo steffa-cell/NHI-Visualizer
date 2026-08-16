@@ -13,6 +13,8 @@ import html
 import pandas as pd
 import streamlit as st
 
+from graph_canvas import RELATIONSHIP_COLORS
+
 # Enterprise SOC Risk Tier Color Palette
 TIER_COLORS = {
     "Critical": "#ef4444",  # Vivid Red
@@ -134,5 +136,134 @@ def render_top_risk_spotlight(scores_manifest: dict, top_n: int = 5) -> None:
 
     st.markdown(
         f'<div style="display:flex; flex-wrap:nowrap; overflow-x:auto; padding-bottom:12px; margin-bottom:16px;">{"".join(cards_html)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def build_edge_inspector_options(graph, preferred_edges: set = None) -> dict:
+    """
+    Phase 2: label -> (u, v) mapping for every edge currently in `graph`,
+    ordered so edges on the active shortest-attack-path (`preferred_edges`)
+    sort first. Those are almost always the edge the analyst wants to
+    inspect first ("why can THIS specific step happen?"), so they become
+    the default (index-0) selectbox choice without the analyst having to
+    hunt for them among every edge on screen.
+    """
+    preferred_edges = preferred_edges or set()
+    prioritized, rest = [], []
+
+    for u, v, data in graph.edges(data=True):
+        u_name = graph.nodes[u].get("display_name") or u
+        v_name = graph.nodes[v].get("display_name") or v
+        relationship = data.get("relationship", "Relationship")
+        label = f"{u_name}  →  {v_name}   ({relationship})"
+        bucket = prioritized if (u, v) in preferred_edges else rest
+        bucket.append((label, u, v))
+
+    options = {}
+    for label, u, v in prioritized + rest:
+        final_label, suffix = label, 2
+        while final_label in options:
+            final_label = f"{label} #{suffix}"
+            suffix += 1
+        options[final_label] = (u, v)
+
+    return options
+
+
+def render_edge_inspector_panel(graph, source_id: str, target_id: str, scores_manifest: dict) -> None:
+    """
+    Phase 2: the "WHY CAN THE ATTACKER MOVE?" detail card for a single
+    edge -- source, target, relationship type, the specific
+    permission/role granting it, and a plain-English attack-implication
+    sentence. This is the panel the graph audit flagged as completely
+    missing: analysts could see edges but never inspect what any single
+    one of them actually means.
+    """
+    if not graph.has_edge(source_id, target_id):
+        st.warning("This relationship no longer exists in the current graph.")
+        return
+
+    edge_data = graph[source_id][target_id]
+    relationship = edge_data.get("relationship", "Relationship")
+
+    source_data = graph.nodes[source_id]
+    target_data = graph.nodes[target_id]
+    source_name = html.escape(source_data.get("display_name") or source_id)
+    target_name = html.escape(target_data.get("display_name") or target_id)
+    target_type = (target_data.get("type") or "resource").replace("_", " ").title()
+
+    rel_color = RELATIONSHIP_COLORS.get(relationship, "#94a3b8")
+
+    source_badge = ""
+    source_result = scores_manifest.get(source_id)
+    if source_result:
+        tcolor = tier_color(source_result.get("tier", "Low"))
+        source_badge = (
+            f'<span style="background:{tcolor}22; color:{tcolor}; border:1px solid {tcolor}55; '
+            f'padding:2px 8px; border-radius:4px; font-size:0.68rem; font-weight:700; margin-left:8px;">'
+            f'{source_result.get("tier")} · {source_result.get("score")}</span>'
+        )
+
+    if relationship == "RoleAssignment":
+        role = html.escape(edge_data.get("role", "Contributor"))
+        detail_label, detail_value = "Azure RBAC Role", role
+        implication = (
+            f"<b>{source_name}</b> holds the <b>{role}</b> role on <b>{target_name}</b>. "
+            f"Depending on that role's permissions, the attacker may be able to read, modify, "
+            f"or fully control resources in that scope."
+        )
+    elif relationship == "AccessPolicy":
+        perms = edge_data.get("secrets_permissions") or []
+        perm_str = html.escape(", ".join(perms) if perms else "no listed")
+        detail_label, detail_value = "Key Vault Secrets Permissions", perm_str
+        implication = (
+            f"<b>{source_name}</b> has a Key Vault access policy on <b>{target_name}</b> with "
+            f"secrets permissions: <b>{perm_str}</b>. An attacker holding this identity could "
+            f"read or manage every secret stored in that vault."
+        )
+    elif relationship == "DirectoryRole":
+        role = html.escape(edge_data.get("role", "Directory Role"))
+        detail_label, detail_value = "Entra ID Directory Role", role
+        implication = (
+            f"<b>{source_name}</b> holds the <b>{role}</b> directory role, granting tenant-wide "
+            f"administrative capability over Entra ID -- reaching this edge means the attacker "
+            f"effectively controls the whole directory."
+        )
+    elif relationship == "CredentialControl":
+        detail_label, detail_value = "Microsoft Graph App Role", "Application.ReadWrite.All"
+        implication = (
+            f"<b>{source_name}</b> holds <b>Application.ReadWrite.All</b>, which lets it add a "
+            f"new password credential to <b>{target_name}</b>'s app registration. That new secret "
+            f"lets the attacker authenticate AS <b>{target_name}</b> -- a full identity hijack, "
+            f"inheriting every permission that identity holds."
+        )
+    else:
+        detail_label, detail_value = "Relationship", html.escape(relationship)
+        implication = f"<b>{source_name}</b> can reach <b>{target_name}</b> via a {html.escape(relationship)} relationship."
+
+    header_row = (
+        f'<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; flex-wrap:wrap; gap:8px;">'
+        f'<div style="font-size:0.85rem; font-weight:700; color:#e2e8f0;">'
+        f'{source_name}{source_badge}'
+        f'<span style="color:{rel_color}; font-weight:800; margin:0 6px;">─── {html.escape(relationship)} ───▶</span>'
+        f'{target_name}'
+        f'</div>'
+        f'<span style="background:{rel_color}22; color:{rel_color}; border:1px solid {rel_color}55; padding:3px 10px; border-radius:4px; font-size:0.68rem; font-weight:700; text-transform:uppercase;">{html.escape(relationship)}</span>'
+        f'</div>'
+    )
+    detail_row = f'<div class="id-detail-label"><span>{detail_label}</span><span class="id-detail-value">{detail_value}</span></div>'
+    type_row = f'<div class="id-detail-label" style="border-bottom:none;"><span>Target Type</span><span class="id-detail-value">{target_type}</span></div>'
+    implication_block = (
+        f'<div style="margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06); color:#cbd5e1; font-size:0.8rem; line-height:1.55;">'
+        f'<span style="color:#64748b; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">Attack Implication</span><br>'
+        f'{implication}'
+        f'</div>'
+    )
+
+    st.markdown(
+        f'<div style="background:#080c14; border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:16px; margin-top:4px;">'
+        f'{header_row}{detail_row}{type_row}{implication_block}'
+        f'</div>',
         unsafe_allow_html=True,
     )
