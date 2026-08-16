@@ -2387,9 +2387,23 @@ if page == "home":
 
             show_cred = st.toggle("Show Credential Control", value=False, key="home_show_cred")
 
-            show_low = True
+            show_low_med = st.toggle(
 
-            show_med = True
+                "Show Low/Medium Risk Identities",
+
+                value=False,
+
+                key="home_show_low_med",
+
+                help="Critical and High risk identities always show. Off by default to keep "
+
+                     "the graph focused on the selected identity's own attack surface."
+
+            )
+
+            show_low = show_low_med
+
+            show_med = show_low_med
 
 
 
@@ -2425,13 +2439,23 @@ if page == "home":
 
 
 
-        # Force keep selected node, target, and all nodes on the shortest attack path
+        # Force keep selected node, target, all nodes on the shortest attack
+
+        # path, AND the full blast radius -- not just the shortest path --
+
+        # so that with Low/Medium tier filtering on, a node that's part of
+
+        # the highlighted blast radius can never be hidden from the canvas
+
+        # entirely (which would look like a broken/incomplete highlight).
 
         force_nodes = {home_id, "entra-id-tenant-root"}
 
         if home_path:
 
             force_nodes.update(home_path)
+
+        force_nodes.update(home_blast["reachable_nodes"])
 
             
 
@@ -2997,9 +3021,23 @@ elif page == "graph":
 
         show_cred = st.toggle("Show Credential Control", value=False, key="graph_show_cred")
 
-        show_low = True
+        show_low_med = st.toggle(
 
-        show_med = True
+            "Show Low/Medium Risk Identities",
+
+            value=False,
+
+            key="graph_show_low_med",
+
+            help="Critical and High risk identities always show. Off by default to keep "
+
+                 "the graph focused on the selected identity's own attack surface."
+
+        )
+
+        show_low = show_low_med
+
+        show_med = show_low_med
 
 
 
@@ -3051,7 +3089,13 @@ elif page == "graph":
 
 
 
-    # Force keep selected node, target, and all nodes on the shortest attack path
+    # Force keep selected node, target, all nodes on the shortest attack
+
+    # path, AND the full blast radius (when it's being highlighted) -- same
+
+    # reasoning as the Home page: tier filtering must never hide a node
+
+    # that's supposed to be glowing as part of the blast radius.
 
     force_nodes = {sel_id, "entra-id-tenant-root"}
 
@@ -3059,9 +3103,14 @@ elif page == "graph":
 
         force_nodes.update(graph_path)
 
+    if bn:
+
+        force_nodes.update(bn)
+
 
 
     filtered_graph = filter_graph_for_visibility(graph, scores_manifest, show_low, show_med, show_cred, force_nodes)
+
 
 
 

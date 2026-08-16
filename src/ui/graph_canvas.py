@@ -140,7 +140,19 @@ def compute_dynamic_levels(graph: nx.DiGraph, highlighted_node: str = None) -> d
                         # Fallback for disconnected nodes: offset them
                         node_type = graph.nodes[node_id].get("type", "service_principal")
                         if node_type == "service_principal":
-                            levels[node_id] = 0
+                            # ROOT-CAUSE FIX (graph-issue PDF): the selected
+                            # node's own level is `max_pred` (see the
+                            # `rev_lengths` branch above), so hardcoding 0
+                            # here made every disconnected/unrelated SP land
+                            # on the SAME level as the selected identity --
+                            # for low-blast-radius identities that's 15-19
+                            # nodes stacked in one vis.js column, burying the
+                            # actually-relevant chain. Push them past the
+                            # meaningful chain (deepest resource fallback is
+                            # max_pred+4) instead, so they form their own
+                            # separate trailing group that never collides
+                            # with the selected node or its blast radius.
+                            levels[node_id] = max_pred + 5
                         elif node_type == "resource_group":
                             levels[node_id] = max_pred + 1
                         elif node_type == "storage_account":
