@@ -72,3 +72,70 @@ def test_attack_graph_page_loads_with_only_hierarchical_layout():
     at.run()
     assert not at.exception
     assert not any(r.label == "Layout" for r in at.radio)
+
+
+# ---------------------------------------------------------------------------
+# Phase 4b-1: Phase 1's node-click -> identity-selection sync
+# ---------------------------------------------------------------------------
+#
+# A real click on the vis.js canvas is a frontend/JS event that AppTest has
+# no way to simulate -- there's no headless browser here, just a Python
+# script re-run. What CAN be tested directly is the actual code that
+# consumes a click: app.py stashes the clicked node's id under
+# st.session_state["pending_selected_sp"] and reruns; a block at the very
+# top of the script (before any selectbox is instantiated) consumes that
+# key and applies it to home_identity/graph_identity/sim_identity. These
+# tests set "pending_selected_sp" directly -- exactly what the click
+# handler itself does -- and verify that consuming logic end to end.
+
+def test_pending_click_syncs_all_three_identity_selectors():
+    at = AppTest.from_file(str(APP_PATH))
+    at.run()
+    assert not at.exception
+
+    # Simulate what clicking the sp-reporting-svc node on any canvas would
+    # stash in session state.
+    at.session_state["pending_selected_sp"] = "sp-id-08"
+    at.run()
+    assert not at.exception
+
+    assert at.session_state["home_identity"] == "sp-reporting-svc"
+    assert at.session_state["graph_identity"] == "sp-reporting-svc"
+    assert at.session_state["sim_identity"] == "sp-reporting-svc"
+    # The pending flag must be consumed (popped), not left lying around --
+    # otherwise it would keep re-applying on every subsequent rerun.
+    assert "pending_selected_sp" not in at.session_state
+
+
+def test_pending_click_with_unknown_node_id_is_a_safe_no_op():
+    # If pending_selected_sp ever contains something that isn't a known
+    # service_principal (e.g. a resource node id, or stale/corrupted
+    # state), the sync block should silently do nothing rather than
+    # crash or corrupt the identity selectboxes.
+    at = AppTest.from_file(str(APP_PATH))
+    at.run()
+    assert not at.exception
+    default_home_identity = at.session_state["home_identity"]
+
+    at.session_state["pending_selected_sp"] = "entra-id-tenant-root"  # a resource, not an SP
+    at.run()
+    assert not at.exception
+    assert at.session_state["home_identity"] == default_home_identity
+
+
+def test_pending_click_sync_works_across_multiple_selections():
+    # Confirms the mechanism is reusable click after click, not a
+    # one-shot sync that only works the first time.
+    at = AppTest.from_file(str(APP_PATH))
+    at.run()
+
+    at.session_state["pending_selected_sp"] = "sp-id-08"
+    at.run()
+    assert at.session_state["home_identity"] == "sp-reporting-svc"
+
+    at.session_state["pending_selected_sp"] = "sp-id-20"
+    at.run()
+    assert not at.exception
+    assert at.session_state["home_identity"] == "sp-unused-service-principal"
+    assert at.session_state["graph_identity"] == "sp-unused-service-principal"
+    assert at.session_state["sim_identity"] == "sp-unused-service-principal"
