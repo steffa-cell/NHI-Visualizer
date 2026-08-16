@@ -22,8 +22,6 @@ def test_home_page_has_identity_selectors():
     at.run()
     assert not at.exception
     assert len(at.selectbox) >= 2
-    layout_radio = next((r for r in at.radio if r.label == "Layout"), None)
-    assert layout_radio is not None
 
 
 def _load_simulation_page(identity="sp-automation-deploy-prod"):
@@ -63,14 +61,14 @@ def test_credential_rotation_button_zeroes_hygiene_penalty():
     assert _metric_value(at, "Hygiene penalty after") == "0.0"
 
 
-def test_attack_graph_layout_toggle_switches_without_exception():
+def test_attack_graph_page_loads_with_only_hierarchical_layout():
+    # Force-directed was intentionally removed -- Hierarchical is now the
+    # only layout mode, so there's nothing left to "toggle." This confirms
+    # the Attack Graph page still renders cleanly on its own, and locks in
+    # the removal by asserting the old "Layout" radio doesn't silently
+    # reappear.
     at = AppTest.from_file(str(APP_PATH))
     at.query_params["page"] = "graph"
     at.run()
     assert not at.exception
-    layout_radio = next(r for r in at.radio if r.label == "Layout")
-    assert layout_radio.options == ["Force-directed", "Hierarchical tree"]
-    layout_radio.set_value("Hierarchical tree").run()
-    assert not at.exception
-    layout_radio.set_value("Force-directed").run()
-    assert not at.exception
+    assert not any(r.label == "Layout" for r in at.radio)

@@ -444,24 +444,13 @@ def build_agraph_elements(
     return nodes, edges
 
 
-# Tamed force-directed layout config (physics mode)
-_PHYSICS_OPTIONS = {
-    "enabled": True,
-    "solver": "barnesHut",
-    "barnesHut": {
-        "gravitationalConstant": -3500,
-        "centralGravity": 0.15,
-        "springLength": 200,
-        "springConstant": 0.02,
-        "damping": 0.6,
-        "avoidOverlap": 1.0,
-    },
-    "stabilization": {"enabled": True, "iterations": 500, "fit": True},
-    "minVelocity": 0.75,
-    "maxVelocity": 30,
-}
-
-# Clean Left-to-Right tree configuration
+# Clean Left-to-Right tree configuration -- the only supported layout.
+# (Force-directed / physics mode, including the FD-1/FD-1.1 tuning
+# passes, was evaluated and removed: even after two rounds of retuning
+# forceAtlas2Based, it still couldn't cleanly lay out this graph's
+# hub-and-spoke structure in a fixed-height canvas. Hierarchical was
+# already the clean, working layout throughout, so it's now the only
+# one offered.)
 _HIERARCHICAL_LAYOUT = {
     "hierarchical": {
         "enabled": True,
@@ -486,42 +475,27 @@ _INTERACTION_OPTIONS = {
 }
 
 
-def build_agraph_config(
-    layout_mode: str = "physics", height: int = 700, width: str = "100%"
-) -> Config:
+def build_agraph_config(height: int = 700, width: str = "100%") -> Config:
     """
-    layout_mode="physics" -- force-directed clustering.
-    layout_mode="hierarchical" -- Left-to-Right hierarchical flow.
+    Left-to-Right hierarchical flow -- the only layout mode this
+    dashboard renders.
     """
-    if layout_mode == "hierarchical":
-        return Config(
-            height=height,
-            width=width,
-            directed=True,
-            physics=False,
-            hierarchical=True,
-            layout=_HIERARCHICAL_LAYOUT,
-            interaction=_INTERACTION_OPTIONS,
-            nodeHighlightBehavior=True,
-            highlightColor="#ffd166",
-            collapsible=False,
-            direction="LR",
-            sortMethod="directed",
-            levelSeparation=350,
-            nodeSpacing=280,
-            treeSpacing=300,
-        )
-
     return Config(
         height=height,
         width=width,
         directed=True,
-        physics=_PHYSICS_OPTIONS,
-        hierarchical=False,
+        physics=False,
+        hierarchical=True,
+        layout=_HIERARCHICAL_LAYOUT,
         interaction=_INTERACTION_OPTIONS,
         nodeHighlightBehavior=True,
         highlightColor="#ffd166",
         collapsible=False,
+        direction="LR",
+        sortMethod="directed",
+        levelSeparation=350,
+        nodeSpacing=280,
+        treeSpacing=300,
     )
 
 
@@ -626,10 +600,10 @@ def render_graph_canvas(
     highlighted_node: str = None,
     blast_radius_nodes: set = None,
     shortest_path_edges: set = None,
-    layout_mode: str = "hierarchical",
 ):
     """
-    Build and render the interactive network canvas, default to hierarchical layout.
+    Build and render the interactive network canvas (Hierarchical
+    Left-to-Right layout -- the only layout mode this dashboard renders).
     """
     nodes, edges = build_agraph_elements(
         graph,
@@ -639,7 +613,7 @@ def render_graph_canvas(
         blast_radius_nodes=blast_radius_nodes,
         shortest_path_edges=shortest_path_edges,
     )
-    config = build_agraph_config(layout_mode=layout_mode)
+    config = build_agraph_config()
     
     # Inject styling to align with premium SOC visual specifications
     st.markdown(

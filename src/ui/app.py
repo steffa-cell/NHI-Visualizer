@@ -2365,8 +2365,8 @@ if page == "home":
 
 
 
-        toolbar_title_col, toolbar_identity_col, toolbar_layout_col = st.columns(
-            [1.3, 1.4, 1.2], gap="medium"
+        toolbar_title_col, toolbar_identity_col = st.columns(
+            [1.5, 1.5], gap="medium"
         )
 
         with toolbar_title_col:
@@ -2413,26 +2413,6 @@ if page == "home":
 
 
 
-        with toolbar_layout_col:
-
-            lc = st.radio(
-
-                "Layout",
-
-                ["Force-directed", "Hierarchical tree"],
-
-                index=1,
-
-                horizontal=True,
-
-                key="home_layout"
-
-            )
-
-            lm = "hierarchical" if lc == "Hierarchical tree" else "physics"
-
-
-
         # Trace shortest attack path to tenant root on unfiltered graph
 
         home_path = trace_shortest_attack_path(graph, home_id, "entra-id-tenant-root")
@@ -2471,11 +2451,11 @@ if page == "home":
 
             blast_radius_nodes=set(home_blast["reachable_nodes"]),
 
-            shortest_path_edges=home_path_edges,
-
-            layout_mode=lm
+            shortest_path_edges=home_path_edges
 
         )
+
+
 
 
 
@@ -2995,8 +2975,8 @@ elif page == "graph":
 
 
 
-    toolbar_title_col, toolbar_identity_col, toolbar_layout_col = st.columns(
-        [1.3, 1.4, 1.2], gap="medium"
+    toolbar_title_col, toolbar_identity_col = st.columns(
+        [1.5, 1.5], gap="medium"
     )
 
     with toolbar_title_col:
@@ -3038,26 +3018,6 @@ elif page == "graph":
         )
 
         sel_id = sp_options[sel_label]
-
-
-
-    with toolbar_layout_col:
-
-        lc = st.radio(
-
-            "Layout",
-
-            ["Force-directed", "Hierarchical tree"],
-
-            index=1,
-
-            horizontal=True,
-
-            key="graph_layout"
-
-        )
-
-        lm = "hierarchical" if lc == "Hierarchical tree" else "physics"
 
 
 
@@ -3117,11 +3077,10 @@ elif page == "graph":
 
         blast_radius_nodes=bn,
 
-        shortest_path_edges=graph_path_edges,
-
-        layout_mode=lm
+        shortest_path_edges=graph_path_edges
 
     )
+
 
 
 
@@ -3301,9 +3260,7 @@ elif page == "simulation":
 
         blast_radius_nodes=set(blast["reachable_nodes"]),
 
-        shortest_path_edges=sim_before_path_edges,
-
-        layout_mode="hierarchical",
+        shortest_path_edges=sim_before_path_edges
 
     )
 
@@ -3447,9 +3404,7 @@ elif page == "simulation":
 
             blast_radius_nodes=set(sim["after"]["reachable_nodes"]),
 
-            shortest_path_edges=sim_after_path_edges,
-
-            layout_mode="hierarchical",
+            shortest_path_edges=sim_after_path_edges
 
         )
 
