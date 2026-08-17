@@ -139,3 +139,80 @@ def test_pending_click_sync_works_across_multiple_selections():
     assert at.session_state["home_identity"] == "sp-unused-service-principal"
     assert at.session_state["graph_identity"] == "sp-unused-service-principal"
     assert at.session_state["sim_identity"] == "sp-unused-service-principal"
+
+
+# ---------------------------------------------------------------------------
+# Phase 4b-3: Phase 3's before/after simulation canvases
+# ---------------------------------------------------------------------------
+#
+# The underlying primitives (trace_shortest_attack_path, blast radius,
+# graph.copy()-with-edges-removed) are already exhaustively covered by
+# test_simulation.py -- what's new and untested here is specifically the
+# UI layer Phase 3 added: the "before" canvas always rendering, the
+# "after" canvas only appearing once a revocation has actually run, and
+# the path-eliminated vs. path-still-exists status message showing the
+# right wording for the right outcome.
+
+def test_before_canvas_renders_without_running_a_simulation():
+    at = _load_simulation_page("sp-reporting-svc")
+    assert not at.exception
+
+    markdown_values = [m.value for m in at.markdown]
+    assert any("CURRENT ATTACK GRAPH (BEFORE)" in v for v in markdown_values)
+    # The "after" panel shouldn't exist until a revocation has been run
+    assert not any("ATTACK GRAPH AFTER REVOCATION (AFTER)" in v for v in markdown_values)
+
+
+def test_before_canvas_renders_without_exception_when_no_attack_path_exists():
+    # sp-unused-service-principal has no path to the tenant root at all
+    # (see test_simulation.py's test_no_path_returns_none_not_an_exception)
+    # -- confirms the before-canvas doesn't crash when shortest_path_edges
+    # ends up empty.
+    at = _load_simulation_page("sp-unused-service-principal")
+    assert not at.exception
+    markdown_values = [m.value for m in at.markdown]
+    assert any("CURRENT ATTACK GRAPH (BEFORE)" in v for v in markdown_values)
+
+
+def test_after_canvas_shows_path_eliminated_for_known_credential_control_case():
+    # Revoking ALL of sp-reporting-svc's CredentialControl edges is the
+    # known case (simulation_report.json) that collapses its blast
+    # radius to 1 node and removes its only route to the tenant root.
+    at = _load_simulation_page("sp-reporting-svc")
+    edge_ms = next(m for m in at.multiselect if m.label == "Edges to revoke")
+    cc_edges = [o for o in edge_ms.options if "CredentialControl" in o]
+    edge_ms.set_value(cc_edges).run()
+    btn = next(b for b in at.button if b.label == "Run Permission Revocation Simulation")
+    btn.click().run()
+    assert not at.exception
+
+    markdown_values = [m.value for m in at.markdown]
+    assert any("ATTACK GRAPH AFTER REVOCATION (AFTER)" in v for v in markdown_values)
+
+    success_values = [s.value for s in at.success]
+    assert any(
+        "Path to **Entra ID Tenant Root** is eliminated by this revocation." in v
+        for v in success_values
+    )
+
+
+def test_after_canvas_shows_path_still_exists_when_revocation_doesnt_break_it():
+    # Revoking ONLY sp-reporting-svc's RoleAssignment edge (its Reader
+    # role on rg-nhi-data-preview) leaves its CredentialControl edges
+    # intact, so the path to the tenant root via sp-id-14 should survive
+    # -- confirmed empirically: sp-id-08 -> sp-id-14 -> entra-id-tenant-root,
+    # 2 hops.
+    at = _load_simulation_page("sp-reporting-svc")
+    edge_ms = next(m for m in at.multiselect if m.label == "Edges to revoke")
+    ra_edges = [o for o in edge_ms.options if "RoleAssignment" in o]
+    edge_ms.set_value(ra_edges).run()
+    btn = next(b for b in at.button if b.label == "Run Permission Revocation Simulation")
+    btn.click().run()
+    assert not at.exception
+
+    warning_values = [w.value for w in at.warning]
+    assert any(
+        "Path to **Entra ID Tenant Root** still exists after this revocation "
+        "(2 hop(s)): sp-id-08 → sp-id-14 → entra-id-tenant-root" in v
+        for v in warning_values
+    )
