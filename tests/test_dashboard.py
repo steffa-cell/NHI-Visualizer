@@ -1,3 +1,4 @@
+from datetime import datetime
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
 
@@ -215,4 +216,37 @@ def test_after_canvas_shows_path_still_exists_when_revocation_doesnt_break_it():
         "Path to **Entra ID Tenant Root** still exists after this revocation "
         "(2 hop(s)): sp-id-08 → sp-id-14 → entra-id-tenant-root" in v
         for v in warning_values
+    )
+
+
+# ---------------------------------------------------------------------------
+# Dashboard date fix: the header's "Last Discovery" date must always
+# reflect the actual current runtime date/time, in BOTH online and
+# offline mode -- never a stored/frozen timestamp. (Previously offline
+# mode showed a fixed demo timestamp baked into raw_graph_discover.json's
+# metadata.cachedAt, "2026-06-19T00:00:00Z" in the mock cache -- see
+# get_cache_metadata() in app.py.) This test exercises the default
+# (offline/mock) path, since live mode requires real Azure credentials
+# to reach via a full app run.
+# ---------------------------------------------------------------------------
+
+def test_last_discovery_shows_current_date_not_the_static_mock_timestamp():
+    at = AppTest.from_file(str(APP_PATH))
+    at.run()
+    assert not at.exception
+
+    today_str = datetime.now().strftime("%d %b %Y")
+    markdown_values = [m.value for m in at.markdown]
+    assert any(today_str in v for v in markdown_values), (
+        f"Expected today's date ({today_str}) in the header's 'Last "
+        f"Discovery' metadata. If this fails, get_cache_metadata() may be "
+        f"reading the fixed demo cachedAt value from the mock JSON again "
+        f"instead of using the actual runtime date in offline/mock mode."
+    )
+
+    # The old bug: the mock cache's baked-in date should NOT appear.
+    stale_mock_date = "19 Jun 2026"
+    assert not any(stale_mock_date in v for v in markdown_values), (
+        "The static demo date from the mock cache file is still showing -- "
+        "the date fix has regressed."
     )

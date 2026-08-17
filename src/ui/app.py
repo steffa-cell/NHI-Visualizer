@@ -1720,23 +1720,21 @@ def get_cache_metadata():
 
         source = meta.get("source", "Local Cache")
 
-        cached_at = meta.get("cachedAt", None)
+        is_offline_mock = "mock" in source.lower() or "offline" in source.lower()
 
-        if cached_at:
+        # Always show the actual current date/time -- regardless of mode,
 
-            dt = datetime.fromisoformat(cached_at.replace("Z", "+00:00"))
+        # this must never display a stored/frozen timestamp (whether the
 
-            cached_at_str = dt.strftime("%d %b %Y, %I:%M %p")
+        # mock cache's fixed demo value or a stale prior discovery time).
 
-        else:
-
-            cached_at_str = datetime.now().strftime("%d %b %Y, %I:%M %p")
+        cached_at_str = datetime.now().strftime("%d %b %Y, %I:%M %p")
 
         
 
         # Simple friendly display source
 
-        if "mock" in source.lower() or "offline" in source.lower():
+        if is_offline_mock:
 
             display_source = "Local Cache"
 
