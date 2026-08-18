@@ -3743,6 +3743,8 @@ elif page == "settings":
 
             st.success("Pipeline refreshed successfully!")
 
+            st.query_params["page"] = "settings"
+
             st.rerun()
 
             
@@ -3812,6 +3814,8 @@ elif page == "settings":
                 if run_refresh_pipeline():
 
                     st.success("Live data refreshed!")
+
+                    st.query_params["page"] = "settings"
 
                     st.rerun()
 
