@@ -100,12 +100,7 @@ class RiskScorer:
         return max_weight
 
     def calculate_hygiene_penalty(self, credentials: dict) -> float:
-        """
-        Worst-case credential hygiene penalty across all password
-        credentials. X.509 certificates and identities with zero
-        credentials are NOT penalized here -- a documented scope
-        limitation of this formula (see project report).
-        """
+        
         now = datetime.now(timezone.utc)
         penalties = []
 

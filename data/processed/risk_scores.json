@@ -1,222 +1,35 @@
 {
-  "sp-id-01": {
-    "display_name": "sp-automation-deploy-prod",
-    "score": 41.81,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 95.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 15.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-02": {
-    "display_name": "sp-ci-pipeline-runner",
-    "score": 31.81,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 70.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 15.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-03": {
-    "display_name": "sp-data-sync-worker",
-    "score": 28.63,
+  "1eaa7170-2547-4a08-abfc-005d0b825d17": {
+    "display_name": "sp-live-data-sync",
+    "score": 26.86,
     "tier": "Low",
     "components": {
       "privilege_weight": 60.0,
-      "graph_centrality": 0.14,
-      "hygiene_penalty": 15.0,
-      "reachability_factor": 8.0
-    }
-  },
-  "sp-id-04": {
-    "display_name": "sp-monitoring-agent",
-    "score": 11.8,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 20.0,
       "graph_centrality": 0.0,
-      "hygiene_penalty": 15.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-05": {
-    "display_name": "sp-billing-reporter",
-    "score": 11.8,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 20.0,
-      "graph_centrality": 0.0,
-      "hygiene_penalty": 15.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-06": {
-    "display_name": "sp-legacy-batch-job",
-    "score": 36.8,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 70.0,
-      "graph_centrality": 0.0,
-      "hygiene_penalty": 40.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-07": {
-    "display_name": "sp-old-etl-service",
-    "score": 32.81,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 60.0,
-      "graph_centrality": 0.05,
-      "hygiene_penalty": 40.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-08": {
-    "display_name": "sp-reporting-svc",
-    "score": 35.2,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 20.0,
-      "graph_centrality": 0.0,
-      "hygiene_penalty": 40.0,
-      "reachability_factor": 96.0
-    }
-  },
-  "sp-id-09": {
-    "display_name": "sp-backup-agent",
-    "score": 32.81,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 60.0,
-      "graph_centrality": 0.05,
-      "hygiene_penalty": 40.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-10": {
-    "display_name": "sp-queue-processor",
-    "score": 36.81,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 70.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 40.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-11": {
-    "display_name": "sp-decommissioned-app",
-    "score": 46.81,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 70.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 90.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-12": {
-    "display_name": "sp-test-svc-old",
-    "score": 26.8,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 20.0,
-      "graph_centrality": 0.0,
-      "hygiene_penalty": 90.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-13": {
-    "display_name": "sp-temp-migration-tool",
-    "score": 42.81,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 60.0,
-      "graph_centrality": 0.05,
-      "hygiene_penalty": 90.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-14": {
-    "display_name": "sp-secure-cert-svc",
-    "score": 32.82,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 80.0,
-      "graph_centrality": 0.09,
       "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
+      "reachability_factor": 14.29
     }
   },
-  "sp-id-15": {
-    "display_name": "sp-prod-api-gateway",
-    "score": 38.81,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 95.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-16": {
-    "display_name": "sp-vault-cert-auth",
-    "score": 34.82,
+  "7fadfd32-1a10-4192-aa50-c6fe92a276be": {
+    "display_name": "sp-live-app-deploy",
+    "score": 30.86,
     "tier": "Low",
+    "components": {
+      "privilege_weight": 70.0,
+      "graph_centrality": 0.0,
+      "hygiene_penalty": 0.0,
+      "reachability_factor": 14.29
+    }
+  },
+  "ca960077-6075-4714-8833-6c6151151861": {
+    "display_name": "sp-live-vault-access",
+    "score": 36.86,
+    "tier": "Medium",
     "components": {
       "privilege_weight": 85.0,
-      "graph_centrality": 0.09,
-      "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-17": {
-    "display_name": "sp-infra-cert-bot",
-    "score": 28.8,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 70.0,
       "graph_centrality": 0.0,
       "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-18": {
-    "display_name": "sp-orphaned-legacy-app",
-    "score": 40.82,
-    "tier": "Medium",
-    "components": {
-      "privilege_weight": 100.0,
-      "graph_centrality": 0.09,
-      "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-19": {
-    "display_name": "sp-stale-app-registration",
-    "score": 28.8,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 70.0,
-      "graph_centrality": 0.0,
-      "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
-    }
-  },
-  "sp-id-20": {
-    "display_name": "sp-unused-service-principal",
-    "score": 8.81,
-    "tier": "Low",
-    "components": {
-      "privilege_weight": 20.0,
-      "graph_centrality": 0.03,
-      "hygiene_penalty": 0.0,
-      "reachability_factor": 4.0
+      "reachability_factor": 14.29
     }
   }
 }

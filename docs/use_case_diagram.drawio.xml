@@ -1,0 +1,109 @@
+<mxfile host="Electron" modified="2026-08-21T01:45:00.000Z" agent="Mozilla/5.0" version="20.0.0" type="device">
+  <diagram id="usecase-diagram" name="Azure NHI Visualizer Use Case">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- System Boundary Box -->
+        <mxCell id="boundary" value="Azure NHI Visualizer" style="swimlane;whiteSpace=wrap;html=1;startSize=30;fillColor=none;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="180" y="40" width="440" height="540" as="geometry" />
+        </mxCell>
+        
+        <!-- Use Cases inside boundary -->
+        <mxCell id="uc_dashboard" value="View Security Dashboard" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="30" y="50" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_discovery" value="Discover Azure Identities &amp; Resources" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="30" y="140" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_live_discovery" value="Perform Live Discovery" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="250" y="190" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_analyze" value="Analyze Threat Risks" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="30" y="250" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_inspect" value="Inspect Relationship Implications" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="250" y="300" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_simulate" value="Simulate Threat Mitigations" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="30" y="370" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_remediation" value="Generate Remediation Recommendation" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="250" y="420" width="160" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="uc_reports" value="Export Threat Reports" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" parent="boundary" vertex="1">
+          <mxGeometry x="30" y="470" width="160" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- SOC Analyst Actor (Left) -->
+        <mxCell id="actor_analyst" value="SOC Analyst" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="70" y="260" width="30" height="60" as="geometry" />
+        </mxCell>
+        
+        <!-- API System Actors (Right) -->
+        <mxCell id="actor_graph" value="&amp;laquo;system&amp;raquo;&lt;br&gt;Microsoft Graph API" style="shape=rect;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="670" y="100" width="130" height="60" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="actor_arm" value="&amp;laquo;system&amp;raquo;&lt;br&gt;Azure Resource Manager (ARM)" style="shape=rect;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="670" y="200" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Connections (Primary Associations) -->
+        <mxCell id="link_analyst_dashboard" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="actor_analyst" target="uc_dashboard">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="link_analyst_discovery" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_analyst" target="uc_discovery">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="link_analyst_analyze" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_analyst" target="uc_analyze">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="link_analyst_simulate" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_analyst" target="uc_simulate">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="link_analyst_reports" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_analyst" target="uc_reports">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Connections (Secondary System Associations) -->
+        <mxCell id="link_discovery_graph" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="uc_discovery" target="actor_graph">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="link_discovery_arm" style="endArrow=none;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="uc_discovery" target="actor_arm">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Stereotype Arrows (Dashed) -->
+        <!-- UC3 (Perform Live Discovery) extends UC2 (Discover Azure Identities & Resources) -->
+        <mxCell id="extend_live_discovery" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc_live_discovery" target="uc_discovery">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- UC5 (Inspect Relationship Implications) extends UC4 (Analyze Threat Risks) -->
+        <mxCell id="extend_inspect" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc_inspect" target="uc_analyze">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- UC6 (Simulate Threat Mitigations) includes UC7 (Generate Remediation Recommendation) -->
+        <mxCell id="include_remediation" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;endSize=12;dashed=1;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc_simulate" target="uc_remediation">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

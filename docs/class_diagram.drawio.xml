@@ -1,0 +1,161 @@
+<mxfile host="Electron" modified="2026-08-21T02:05:00.000Z" agent="Mozilla/5.0" version="20.0.0" type="device">
+  <diagram id="class-diagram" name="Azure NHI Visualizer Class Diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Class: Tenant -->
+        <mxCell id="cls_tenant" value="&lt;b&gt;Tenant&lt;/b&gt;&lt;hr/&gt;tenantId {key}&lt;br&gt;displayName" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="40" y="80" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: ServicePrincipal -->
+        <mxCell id="cls_sp" value="&lt;b&gt;ServicePrincipal&lt;/b&gt;&lt;hr/&gt;principalId {key}&lt;br&gt;displayName&lt;br&gt;appId&lt;br&gt;riskScore&lt;br&gt;riskTier" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="280" y="80" width="180" height="120" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: Credential -->
+        <mxCell id="cls_cred" value="&lt;b&gt;Credential&lt;/b&gt;&lt;hr/&gt;keyId {key}&lt;br&gt;displayName&lt;br&gt;type&lt;br&gt;startDateTime&lt;br&gt;endDateTime&lt;br&gt;ageDays&lt;br&gt;isExpired" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="560" y="80" width="160" height="140" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: ResourceGroup -->
+        <mxCell id="cls_rg" value="&lt;b&gt;ResourceGroup&lt;/b&gt;&lt;hr/&gt;resourceGroupId {key}&lt;br&gt;resourceGroupName" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="40" y="340" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: Resource (Abstract) -->
+        <mxCell id="cls_resource" value="&lt;b&gt;&amp;laquo;abstract&amp;raquo;&lt;br&gt;Resource&lt;/b&gt;&lt;hr/&gt;resourceId {key}&lt;br&gt;resourceName&lt;br&gt;resourceType" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=36;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="280" y="340" width="180" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: KeyVault (Inherits Resource) -->
+        <mxCell id="cls_kv" value="&lt;b&gt;KeyVault&lt;/b&gt;&lt;hr/&gt;secretsCount&lt;br&gt;certificatesCount" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="190" y="490" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Class: StorageAccount (Inherits Resource) -->
+        <mxCell id="cls_sa" value="&lt;b&gt;StorageAccount&lt;/b&gt;&lt;hr/&gt;accessTier" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="390" y="490" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Association Class: RoleAssignment -->
+        <mxCell id="cls_role_assoc" value="&lt;b&gt;RoleAssignment&lt;/b&gt;&lt;hr/&gt;roleDefinitionName&lt;br&gt;scope" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="40" y="220" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Association Class: AccessPolicy -->
+        <mxCell id="cls_policy_assoc" value="&lt;b&gt;AccessPolicy&lt;/b&gt;&lt;hr/&gt;secretsPermissions" style="swimlane;fontStyle=0;childLayout=poseLayout;startSize=26;horizontal=1;fillColor=#ffffff;strokeColor=#000000;align=center;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;portConstraint=eastwest;" parent="1" vertex="1">
+          <mxGeometry x="530" y="410" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Association: Tenant 1 -- 0..* ServicePrincipal -->
+        <mxCell id="assoc_tenant_sp" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_tenant" target="cls_sp">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="120" as="sourcePoint" />
+            <mxPoint x="280" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_tenant_sp_source" value="1" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_tenant_sp">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_tenant_sp_target" value="0..*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_tenant_sp">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="-5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Association: ServicePrincipal 1 -- 0..* Credential -->
+        <mxCell id="assoc_sp_cred" value="" style="endArrow=none;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_sp" target="cls_cred">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="120" as="sourcePoint" />
+            <mxPoint x="560" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_cred_source" value="1" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_cred">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_cred_target" value="0..*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_cred">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="-5" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Association Path: ServicePrincipal -- ResourceGroup (connected to RoleAssignment) -->
+        <mxCell id="assoc_sp_rg" value="" style="endArrow=none;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_sp" target="cls_rg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_sp_rg_source" value="0..*" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_rg">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="-20" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_rg_target" value="0..*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_rg">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="20" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Dashed Link to RoleAssignment Association Class -->
+        <mxCell id="link_role_assoc" value="" style="endArrow=none;dashed=1;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="cls_role_assoc" target="assoc_sp_rg">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Association Path: ServicePrincipal -- KeyVault (connected to AccessPolicy) -->
+        <mxCell id="assoc_sp_kv" value="" style="endArrow=none;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_sp" target="cls_kv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_sp_kv_source" value="0..*" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_kv">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="15" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_kv_target" value="0..*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_kv">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="-15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Dashed Link to AccessPolicy Association Class -->
+        <mxCell id="link_policy_assoc" value="" style="endArrow=none;dashed=1;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" edge="1" parent="1" source="cls_policy_assoc" target="assoc_sp_kv">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization: KeyVault is-a Resource -->
+        <mxCell id="gen_kv_resource" value="" style="endArrow=block;endSize=12;endFill=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_kv" target="cls_resource">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Generalization: StorageAccount is-a Resource -->
+        <mxCell id="gen_sa_resource" value="" style="endArrow=block;endSize=12;endFill=0;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls_sa" target="cls_resource">
+          <mxGeometry width="50" height="50" relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Unary Association: ServicePrincipal controls ServicePrincipal -->
+        <mxCell id="assoc_sp_sp" value="controls" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;curved=1;" edge="1" parent="1" source="cls_sp" target="cls_sp">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="370" y="70" as="sourcePoint" />
+            <mxPoint x="430" y="70" as="targetPoint" />
+            <Array points="370,40,415,40" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_sp_source" value="*" style="edgeLabel;resizable=0;align=left;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_sp">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="-10" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_sp_sp_target" value="*" style="edgeLabel;resizable=0;align=right;verticalAlign=bottom;" connectable="0" vertex="1" parent="assoc_sp_sp">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="10" y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

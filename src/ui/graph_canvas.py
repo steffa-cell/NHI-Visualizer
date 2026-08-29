@@ -182,15 +182,7 @@ def build_agraph_elements(
     blast_radius_nodes: set = None,
     shortest_path_edges: set = None,
 ):
-    """
-    Translate the compiled attack graph into streamlit-agraph Node/Edge lists.
-    Adheres strictly to the PDF visuals:
-      - Service Principals (Circle/Dot, fill color by Risk Tier, border by Risk Tier, size by Risk Score).
-      - Infrastructure Resources (noticeably larger, customized by type, border indicates type).
-      - Glow rule: shadow colors matching the border colors of active elements, larger for selected and tenant root.
-      - Spotlight mode: dim unrelated nodes and edges to 10-20% opacity.
-      - Hierarchical alignment via dynamically computed levels.
-    """
+
     blast_radius_nodes = blast_radius_nodes or set()
     shortest_path_edges = shortest_path_edges or set()
     nodes = []

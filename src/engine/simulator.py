@@ -155,34 +155,7 @@ def simulate_credential_revocation(node_data: dict, weights_config: dict) -> dic
 
 
 def recommend_remediation(graph: nx.DiGraph, source_id: str, weights_config: dict) -> dict:
-    """
-    Phase 4a-1: generalized remediation recommendation for ANY identity
-    (replaces the old hardcoded "if sel_id == 'sp-id-08'" special case).
 
-    Strategy:
-      1. Group the identity's outgoing edges by relationship type
-         (RoleAssignment, AccessPolicy, DirectoryRole, CredentialControl).
-      2. Test-revoke each group in memory via the existing
-         simulate_permission_revocation() and compare
-         blast_radius_reduction_pct across groups. Since every group is
-         compared against the same identity's same "before" baseline on
-         the same total graph size, this comparison is apples-to-apples
-         without needing any extra normalization.
-      3. Recommend whichever group produces the biggest reduction.
-      4. If there's nothing worth revoking (no outgoing edges, or every
-         group's reduction is 0), fall back to a credential-rotation
-         suggestion when the identity's credentials carry a hygiene
-         penalty (stale/expired password).
-      5. If neither applies, report that the identity shows no
-         significant lateral-movement risk today.
-
-    Returns a dict with recommendation_type "revoke_permission",
-    "rotate_credential", or "none"; a human-readable `message`; and, for
-    "revoke_permission", the exact `edges` list ready to hand straight
-    back into simulate_permission_revocation() for a live what-if.
-    `all_options` lists every relationship-type group considered, best
-    first, for transparency / debugging.
-    """
     if source_id not in graph:
         raise ValueError(f"Unknown node: {source_id}")
 

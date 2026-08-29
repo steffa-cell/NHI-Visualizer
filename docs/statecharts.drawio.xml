@@ -1,0 +1,308 @@
+<mxfile host="Electron" modified="2026-08-21T16:45:00.000Z" agent="Mozilla/5.0" version="20.0.0" type="device">
+  
+  <!-- Page 1: Credential Lifecycle -->
+  <diagram id="statechart-credential" name="Statechart: Credential Lifecycle">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Header -->
+        <mxCell id="title_header" value="Statechart Diagram: Credential Lifecycle" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="560" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Start pseudostate -->
+        <mxCell id="start" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="40" y="200" width="30" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- State: Active -->
+        <mxCell id="state_active" value="Active" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="160" y="190" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Start -> Active -->
+        <mxCell id="flow_start_active" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;" edge="1" parent="1" source="start" target="state_active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_start_active" value="create(keyId)" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_start_active">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="-5" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Stale -->
+        <mxCell id="state_stale" value="Stale" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="380" y="100" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Active -> Stale -->
+        <mxCell id="flow_active_stale" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_active" target="state_stale">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="210,125" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_active_stale" value="ageExceeded[ageDays &gt; 90] / alertHygiene()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_active_stale">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="10" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Stale -> Active -->
+        <mxCell id="flow_stale_active" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=1;entryX=0.75;entryY=0;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_stale" target="state_active">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_stale_active" value="rotate() / resetExpiration()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_stale_active">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="-40" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Expired -->
+        <mxCell id="state_expired" value="Expired" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="380" y="280" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Active -> Expired -->
+        <mxCell id="flow_active_expired" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_active" target="state_expired">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_active_expired" value="expire[currentDate &gt; endDateTime] / disableAuth()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_active_expired">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="10" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Stale -> Expired -->
+        <mxCell id="flow_stale_expired" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_stale" target="state_expired">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_stale_expired" value="expire[currentDate &gt; endDateTime] / disableAuth()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_stale_expired">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="135" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Revoked -->
+        <mxCell id="state_revoked" value="Revoked" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="380" y="420" width="100" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Active -> Revoked -->
+        <mxCell id="flow_active_revoked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_active" target="state_revoked">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="210,445" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_active_revoked" value="simulateRevocation() / flagInactive()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_active_revoked">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="15" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- End pseudostates -->
+        <mxCell id="end_expired" value="" style="ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="560" y="290" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Expired -> End -->
+        <mxCell id="flow_expired_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_expired" target="end_expired">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_expired_end" value="delete() / purge()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_expired_end">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="end_revoked" value="" style="ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="560" y="430" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Revoked -> End -->
+        <mxCell id="flow_revoked_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_revoked" target="end_revoked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_revoked_end" value="delete() / purge()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_revoked_end">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- Page 2: ServicePrincipal Lifecycle -->
+  <diagram id="statechart-sp" name="Statechart: ServicePrincipal Lifecycle">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Header -->
+        <mxCell id="title_header_sp" value="Statechart Diagram: ServicePrincipal Lifecycle" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="40" y="20" width="560" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- Start pseudostate (black circle) -->
+        <mxCell id="start_sp" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry x="200" y="60" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- State: Unanalyzed -->
+        <mxCell id="state_unanalyzed" value="Unanalyzed" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="150" y="130" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Start -> Unanalyzed -->
+        <mxCell id="flow_start_sp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="start_sp" target="state_unanalyzed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_start_sp" value="discover(principalId)" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_start_sp">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="-55" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Analyzing -->
+        <mxCell id="state_analyzing" value="Analyzing" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="150" y="250" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Unanalyzed -> Analyzing -->
+        <mxCell id="flow_unanalyzed_analyzing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;" edge="1" parent="1" source="state_unanalyzed" target="state_analyzing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_unanalyzed_analyzing" value="analyzeThreats() / calculateRiskScores()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_unanalyzed_analyzing">
+          <mxGeometry x="-0.3" relative="1" as="geometry">
+            <mxPoint x="-105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Secured -->
+        <mxCell id="state_secured" value="Secured" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="440" y="170" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Analyzing -> Secured -->
+        <mxCell id="flow_analyzing_secured" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_analyzing" target="state_secured">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_analyzing_secured" value="checkRisk()[riskScore &lt; 40] / markSecured()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_analyzing_secured">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="10" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: AtRisk -->
+        <mxCell id="state_atrisk" value="AtRisk" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="440" y="290" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Analyzing -> AtRisk -->
+        <mxCell id="flow_analyzing_atrisk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_analyzing" target="state_atrisk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_analyzing_atrisk" value="checkRisk()[40 &lt;= riskScore &lt; 70] / markAtRisk()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_analyzing_atrisk">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="15" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- State: Compromised -->
+        <mxCell id="state_compromised" value="Compromised" style="rect;rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;align=center;" parent="1" vertex="1">
+          <mxGeometry x="440" y="410" width="110" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Analyzing -> Compromised -->
+        <mxCell id="flow_analyzing_compromised" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_analyzing" target="state_compromised">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="215,435" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_analyzing_compromised" value="checkRisk()[riskScore &gt;= 70] / raiseAlert()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_analyzing_compromised">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="15" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Secured -> Analyzing (modifyPermissions) -->
+        <mxCell id="flow_secured_analyzing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;entryX=0.75;entryY=0;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_secured" target="state_analyzing">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="495,110,248,110" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_secured_analyzing" value="modifyPermissions() / setAnalyzing()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_secured_analyzing">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint x="-5" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- AtRisk -> Analyzing (simulateRevocations) -->
+        <mxCell id="flow_atrisk_analyzing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=0;entryX=1;entryY=0.5;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_atrisk" target="state_analyzing">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="495,275" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_atrisk_analyzing" value="simulateRevocations() / recalculateScores()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_atrisk_analyzing">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="100" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Secured -> Compromised (simulateBreach) -->
+        <mxCell id="flow_secured_compromised" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=1;entryY=0.25;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_secured" target="state_compromised">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="600,195,600,423" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_secured_compromised" value="simulateBreach() / flagCompromised()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_secured_compromised">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- AtRisk -> Compromised (simulateBreach) -->
+        <mxCell id="flow_atrisk_compromised" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_atrisk" target="state_compromised">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_atrisk_compromised" value="simulateBreach() / flagCompromised()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_atrisk_compromised">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Compromised -> Analyzing (applyRemediation) -->
+        <mxCell id="flow_compromised_analyzing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.25;exitY=0;entryX=0.25;entryY=1;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_compromised" target="state_analyzing">
+          <mxGeometry relative="1" as="geometry">
+            <Array points="468,360,183,360" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_compromised_analyzing" value="applyRemediation() / setAnalyzing()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_compromised_analyzing">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint x="-55" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- End pseudostate -->
+        <mxCell id="end_sp" value="" style="ellipse;html=1;shape=doubleEllipse;fillColor=#000000;strokeColor=#000000;align=center;" parent="1" vertex="1">
+          <mxGeometry x="480" y="520" width="30" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Compromised -> End (deletePrincipal) -->
+        <mxCell id="flow_compromised_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#000000;exitDx=0;exitDy=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state_compromised" target="end_sp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_compromised_end" value="deletePrincipal() / removeFromEntra()" style="edgeLabel;resizable=0;align=center;verticalAlign=middle;" connectable="0" vertex="1" parent="flow_compromised_end">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <mxPoint x="105" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+</mxfile>

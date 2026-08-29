@@ -1522,7 +1522,7 @@ KPI_ICON_GAUGE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" st
 
 
 
-def run_refresh_pipeline():
+def run_refresh_pipeline(mode: str = None):
 
     # Paths
 
@@ -1532,7 +1532,9 @@ def run_refresh_pipeline():
 
     
 
-    mode = st.session_state.get("mode", "offline")
+    if mode is None:
+
+        mode = st.session_state.get("mode", "offline")
 
     
 
@@ -2342,6 +2344,116 @@ if page == "home":
         </div>
 
         """)
+
+
+
+    # Top Attack Paths: rank every identity by blast radius and surface
+
+    # the 3 with the largest reachable footprint, each with its shortest
+
+    # path to the tenant root and a one-click way to jump straight to
+
+    # investigating it -- reuses the same pending_selected_sp click-sync
+
+    # mechanism the graph canvas node clicks already use.
+
+    top_attack_paths = []
+
+    for sp_label, sp_id in sp_options.items():
+
+        b = compute_blast_radius(graph, sp_id)
+
+        p = trace_shortest_attack_path(graph, sp_id, "entra-id-tenant-root")
+
+        top_attack_paths.append({
+
+            "id": sp_id,
+
+            "label": sp_label,
+
+            "blast_pct": b["blast_radius_pct"],
+
+            "reachable": b["total_reachable"],
+
+            "path": p,
+
+            "tier": scores_manifest.get(sp_id, {}).get("tier", "Low"),
+
+        })
+
+    top_attack_paths.sort(key=lambda x: x["blast_pct"], reverse=True)
+
+    top_3_paths = top_attack_paths[:3]
+
+
+
+    st.markdown('<div class="panel">', unsafe_allow_html=True)
+
+    st.markdown(
+
+        '<div class="panel-title">🎯 TOP ATTACK PATHS</div>',
+
+        unsafe_allow_html=True,
+
+    )
+
+    for rank, item in enumerate(top_3_paths, start=1):
+
+        tier_badge_color = components.tier_color(item["tier"])
+
+        if item["path"] and len(item["path"]) > 1:
+
+            hops = len(item["path"]) - 1
+
+            path_str = " → ".join(item["path"])
+
+            path_desc = f"{hops} hop(s) to Tenant Root: {path_str}"
+
+        else:
+
+            path_desc = "No path currently reaches Tenant Root"
+
+
+
+        row_col, btn_col = st.columns([5, 1])
+
+        with row_col:
+
+            md(f"""
+
+                <div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+
+                    <div style="color:#475569; font-weight:700; font-size:0.95rem; width:20px;">{rank}</div>
+
+                    <div style="flex:1; min-width:0;">
+
+                        <div style="display:flex; align-items:center; gap:8px;">
+
+                            <span style="color:#e2e8f0; font-weight:700; font-size:0.86rem;">{item['label']}</span>
+
+                            <span style="background:{tier_badge_color}22; color:{tier_badge_color}; border:1px solid {tier_badge_color}55; padding:1px 7px; border-radius:4px; font-size:0.66rem; font-weight:700;">{item['tier']}</span>
+
+                            <span style="color:#64748b; font-size:0.72rem; font-weight:600;">{item['reachable']} nodes ({item['blast_pct']}% blast radius)</span>
+
+                        </div>
+
+                        <div style="color:#94a3b8; font-size:0.74rem; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{path_desc}</div>
+
+                    </div>
+
+                </div>
+
+                """)
+
+        with btn_col:
+
+            if st.button("Investigate →", key=f"top_path_investigate_{item['id']}"):
+
+                st.session_state["pending_selected_sp"] = item["id"]
+
+                st.rerun()
+
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 
@@ -3735,17 +3847,25 @@ elif page == "settings":
 
     if new_mode != current_mode:
 
-        st.session_state["mode"] = new_mode
+        st.info(f"Switching to {new_mode.upper()}. Running pipeline refresh...")
 
-        st.info(f"Operational mode switched to {new_mode.upper()}. Running pipeline refresh...")
+        if run_refresh_pipeline(new_mode):
 
-        if run_refresh_pipeline():
+            st.session_state["mode"] = new_mode
 
             st.success("Pipeline refreshed successfully!")
 
             st.query_params["page"] = "settings"
 
             st.rerun()
+
+        # On failure: st.session_state["mode"] is left untouched (still
+
+        # current_mode), so the radio/header/sidebar all correctly keep
+
+        # reflecting the mode that's actually true. run_refresh_pipeline()
+
+        # already surfaces the specific error via st.error(...).
 
             
 
